@@ -36,7 +36,8 @@ concrete specifics (counted from the line itself), contrast strength
 (0–5, with a stated reason), elevator voice (0–5), and economy of length.
 The deterministic winner — highest score, shortest line on a tie — is
 validated against the brief (1–160 chars, one clean line, no wrapping
-quotes, first person, at least three specifics) and written to
+quotes, first person, at least three specifics, contrast/voice scores
+on their stated 0–5 scales with a reason) and written to
 `/output/entry.txt`. Re-running it always ships the same line.
 
 Run it with:

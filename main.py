@@ -118,6 +118,11 @@ def validate(candidate: Candidate) -> None:
     assert len(candidate.specifics) >= 3, "at least three concrete specifics"
     for specific in candidate.specifics:
         assert specific in line, f"specific {specific!r} missing from its line"
+    # Scoring notes must stay on their stated 0-5 scales, with a reason,
+    # so the printed score can never silently drift off-scale.
+    assert 0 <= candidate.contrast <= 5, "contrast must be scored 0-5"
+    assert 0 <= candidate.voice <= 5, "voice must be scored 0-5"
+    assert candidate.contrast_reason.strip(), "contrast needs a stated reason"
 
 
 def choose() -> Candidate:
